@@ -20,17 +20,25 @@ modules:
       - install -Dm644 org.mitmproxy.mitmproxy.desktop -t /app/share/applications/
     sources:
       - type: file
-        url: https://downloads.mitmproxy.org/12.3.0/mitmproxy-12.3.0-linux-x86_64.tar.gz
-        sha256: d52bacb30012023c7e920f322a97a6bc3b0553a7944b520e9aa02278c910b938
+        url: https://downloads.mitmproxy.org/12.3.2/mitmproxy-12.3.2-linux-x86_64.tar.gz
+        sha256: 76d44fbaaf15eeedad04477e768de6e13053ce03ca137be9676c1a90d80e4042
         dest-filename: mitmproxy.tar.gz
         only-arches:
           - x86_64
+        x-checker-data:
+          type: anitya
+          project-id: 13889 #https://release-monitoring.org/project/13889/
+          url-template: https://downloads.mitmproxy.org/$version/mitmproxy-$version-linux-x86_64.tar.gz
       - type: file
-        url: https://downloads.mitmproxy.org/12.3.0/mitmproxy-12.3.0-linux-aarch64.tar.gz
-        sha256: f8756fa831c4abe431dd922ae7291b158b465285562b35d12e5669cbfc29d1f3
+        url: https://downloads.mitmproxy.org/12.3.2/mitmproxy-12.3.2-linux-aarch64.tar.gz
+        sha256: 5fb889f1366628d15ebbdfd713a82548fa76a2e94cc4e64dcb41b76dea1148a3
         dest-filename: mitmproxy.tar.gz
         only-arches:
           - aarch64
+        x-checker-data:
+          type: anitya
+          project-id: 13889
+          url-template: https://downloads.mitmproxy.org/$version/mitmproxy-$version-linux-aarch64.tar.gz
       - type: file
         path: org.mitmproxy.mitmproxy.appdata.xml
       - type: file
